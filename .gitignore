@@ -1,0 +1,27 @@
+# Build outputs and caches
+**/build/
+**/.gradle/
+**/.kotlin/
+**/node_modules/
+**/.npm-cache/
+**/.tmp/
+**/.vela/
+band-app/dist/*
+!band-app/dist/com.wocami.wocanav.release.0.5.14.rpk
+*.apk
+*.log
+local.properties
+
+# Signing keys: keep them only on this machine
+android/keystore/
+band-app/sign/
+*.pem
+*.p12
+*.jks
+*.keystore
+
+# Raw recordings and large local files
+release/raw/
+release/p-*.png
+band-holder/out/
+*.zip

@@ -1,0 +1,16 @@
+{
+  "name": "wocanav-band",
+  "version": "0.5.14",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/aiot.cjs build",
+    "release": "node scripts/aiot.cjs release",
+    "icons": "node scripts/icons.cjs",
+    "test": "node --test test/nav.test.cjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "aiot-toolkit": "2.0.5",
+    "jszip": "3.10.1"
+  }
+}

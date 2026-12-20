@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+.tmp/
+.vela/
+build/
+dist/
+sign/
+*.pem
+*.p12
+*.jks

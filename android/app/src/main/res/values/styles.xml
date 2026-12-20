@@ -1,0 +1,13 @@
+<resources>
+    <color name="welcome_canvas">#FFEBD8</color>
+    <style name="Woca" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/welcome_canvas</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="Woca.Start" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/welcome_canvas</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/launcher_face</item>
+        <item name="postSplashScreenTheme">@style/Woca</item>
+    </style>
+</resources>

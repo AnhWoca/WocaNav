@@ -1,0 +1,39 @@
+{
+  "package": "com.wocami.wocanav",
+  "name": "Chỉ đường",
+  "versionName": "0.5.14",
+  "versionCode": 19,
+  "minAPILevel": 1,
+  "icon": "/common/icon.png",
+  "deviceTypeList": [
+    "watch"
+  ],
+  "features": [
+    {
+      "name": "system.interconnect"
+    },
+    {
+      "name": "system.file"
+    },
+    {
+      "name": "system.brightness"
+    },
+    {
+      "name": "system.vibrator"
+    }
+  ],
+  "config": {
+    "designWidth": 212
+  },
+  "router": {
+    "entry": "pages/nav",
+    "pages": {
+      "pages/nav": {
+        "component": "index"
+      }
+    }
+  },
+  "display": {
+    "backgroundColor": "#000000"
+  }
+}

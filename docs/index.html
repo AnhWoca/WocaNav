@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WocaNav · Dẫn đường xe máy trên Xiaomi Smart Band 10</title>
+<meta name="description" content="Kết nối điện thoại Android với Xiaomi Smart Band 10, cài Chỉ đường và bắt đầu hành trình đầu tiên bằng Woca Maps hoặc Google Maps.">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:Be;src:url(assets/be_vietnam_bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Nunito;src:url(assets/nunito.ttf) format("truetype");font-weight:200 1000;font-display:swap}
+:root{--ink:#202e2b;--muted:#52605a;--blue:#00679f;--accent:#38586b;--line:#ccd3ce;--surface:#ebeeeb;--card:#eef1ee;--lift:8px 10px 20px #405a4826,-7px -8px 17px #ffffffe0,inset 1px 1px 1px #ffffffd9;--well:inset 3px 4px 9px #405a4826,inset -4px -4px 10px #fff;font:500 100%/1.6 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--surface);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:linear-gradient(135deg,#f3f6f3 0,transparent 780px),var(--surface)}
+h1,h2,h3,.brand{font:700 1em/1.24 Be,system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+a{color:inherit;text-underline-offset:4px}
+a:hover,summary:hover{color:var(--blue)}
+a:focus-visible,summary:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #2f80ed;outline-offset:5px}
+img,video{display:block;max-width:100%}
+svg{display:block}
+.ic{width:1.32em;height:1.32em;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.wrap{width:min(1120px,89%);margin-inline:auto}
+header,.brand,nav,.button,.actions,.meta,footer,.mark{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:98px;position:relative;z-index:3}
+.brand{font-size:1.55rem;gap:12px;letter-spacing:-.055em;text-decoration:none}
+.brand img{width:45px;border-radius:31%;box-shadow:3px 5px 10px #24373425,-4px -4px 12px white}
+nav{gap:clamp(20px,3.1vw,45px);font-weight:750;color:#42544f}
+nav a,.button{text-decoration:none}
+.button{justify-content:center;gap:10px;border-radius:100px;padding:15px 26px;line-height:1.4;font-weight:800;background:linear-gradient(140deg,#f5f7f4,#e5e9e5);box-shadow:var(--lift);transition:transform .18s,box-shadow .18s}
+.button:hover{transform:translateY(-2px)}
+.button:active{transform:translateY(1px);box-shadow:var(--well)}
+.download{font-size:.97rem;padding:12px 22px;color:var(--accent)}
+.primary{background:linear-gradient(120deg,#1679b8,#005f99);color:white;box-shadow:0 9px 19px #005a942d,inset 0 1px 1px #ffffff63,inset 0 -2px 4px #004d824d}
+.primary:hover{color:white;background:#025786}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:38px 0 68px;gap:8px}
+.hero-copy{position:relative;z-index:1}
+.meta{gap:8px;color:var(--accent);font-size:.98rem;font-weight:800;margin-bottom:19px}
+.meta svg{color:#00724c}
+h1{font-size:clamp(2.65rem,4.68vw,3.78rem);line-height:1.19;letter-spacing:-.058em;margin-left:-.047em}
+h1 span{color:var(--blue);display:block}
+.lead{font-size:1.22rem;line-height:1.62;color:#475851;max-width:465px;margin:23px 0 31px}
+.actions{flex-wrap:wrap;gap:21px}
+.subtle{font-size:.94rem;color:var(--muted);margin-top:25px;display:flex;gap:8px;align-items:center}
+.art{position:relative;isolation:isolate;aspect-ratio:1.03;width:100%;container-type:inline-size}
+.town{position:absolute;width:108%;left:-4%;top:0;height:100%;overflow:visible;z-index:-1}
+.phone{position:absolute;width:44.5%;top:.5%;left:21.5%;padding:1.28%;border-radius:7.6cqw;background:#121618;box-shadow:inset 0 0 0 1px #20262a,inset 0 0 0 3px #6c7478,inset 0 0 0 4px #16191c,1px 2px 0 #16191c,10px 23px 28px -5px #162c3866,-3px 2px 4px #20303844;transform:rotate(-6deg)}
+.phone img{width:100%;border-radius:6.5cqw}
+.phone:before{content:"";width:3.5%;border-radius:50%;aspect-ratio:1;position:absolute;top:2.15%;left:48%;background:radial-gradient(circle at 65% 40%,#494d60,#080910 50%);box-shadow:0 0 0 1px #040506}
+.phone:after{content:"";width:28%;height:.64%;position:absolute;bottom:2.3%;left:36%;background:#242724;border-radius:50px}
+.watch{position:absolute;top:22%;left:65%;width:23.2%;transform:rotate(9deg);filter:drop-shadow(8px 18px 12px #1927265e) drop-shadow(2px 3px 2px #12202747)}
+section[id]{scroll-margin-top:20px}
+h2{font-size:clamp(1.85rem,3.1vw,2.6rem);letter-spacing:-.047em}
+h3{font-size:1.28rem;line-height:1.4}
+.features{padding:54px 0 104px;border-top:1px solid var(--line);box-shadow:inset 0 1px white}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:38px}
+.card{background:linear-gradient(135deg,#f2f5f2,#e9edea);border-radius:27px;padding:29px;box-shadow:var(--lift)}
+.mark{justify-content:center;width:54px;height:54px;border-radius:18px;font-size:1.3rem;box-shadow:var(--well);margin-bottom:24px;background:#dde8ed;color:#00679f}
+.card:nth-child(2) .mark{background:#dce9df;color:#325b43}
+.card:nth-child(3) .mark{background:#efe6d8;color:#805435}
+.card p,.intro,.answer,.step p{color:var(--muted);font-size:1.055rem;margin-top:12px}
+.setup{display:grid;grid-template-columns:1.2fr 1fr;gap:8%;align-items:center;padding:32px 0 95px}
+.intro{margin:15px 0 27px;max-width:580px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-size:1.1rem;font-weight:800;display:flex;align-items:center;gap:16px;padding:19px 0;line-height:1.45}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";flex:none;width:9px;height:9px;margin:0 5px 4px auto;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}
+details[open] summary:after{transform:rotate(225deg);margin-bottom:-5px}
+details[open] summary{color:var(--blue)}
+.step summary{padding:15px 0}
+.step b{width:34px;height:34px;display:grid;place-items:center;background:var(--card);box-shadow:3px 4px 8px #405a482a,-3px -3px 8px white;border-radius:50%;flex:none;font-weight:850;color:var(--accent)}
+.step[open] b{background:var(--blue);color:#fff}
+.step p{margin:0 0 20px 50px}
+.step img{display:none}
+.showcase{display:grid;place-items:center;position:relative;min-height:620px;background:radial-gradient(ellipse,#d4e4eb 15%,transparent 69%),linear-gradient(140deg,#e1e5e2,#e4e8e5);border-radius:44px;box-shadow:var(--well);padding:34px}
+.showcase img,.step img{width:auto;max-height:540px;max-width:100%;border-radius:27px;box-shadow:0 16px 35px #27434e33,0 1px 3px #21353129}
+.showcase img[src$="ket-noi.png"]{border-radius:18px}
+.demo{padding:52px;display:grid;grid-template-columns:.8fr 1.35fr;align-items:center;gap:6%;background:linear-gradient(127deg,#243a41,#304d5c);color:#fff;border-radius:36px;box-shadow:var(--lift)}
+.demo p{margin:16px 0 24px;color:#e0e9e9;font-size:1.075rem}
+.demo a{font-weight:750;color:#fff}
+video{border-radius:20px;width:100%;aspect-ratio:16/9;background:#182427;box-shadow:0 8px 21px #0003}
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:6%;padding:115px 0 94px}
+.faq h2{margin-top:12px}
+.answer{margin:0 26px 22px 0}
+footer{padding:31px 0 45px;border-top:1px solid var(--line);gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.94rem}
+footer .brand{font-size:1.2rem;color:var(--ink)}
+footer .brand img{width:35px}
+.credit{text-align:right;max-width:760px}
+.credit a:hover{color:var(--blue)}
+dialog{border:none;color:var(--ink);padding:32px;max-width:min(90%,430px);background:var(--card);border-radius:24px;box-shadow:0 20px 80px #0003}
+dialog::backdrop{background:#172a344f;backdrop-filter:blur(4px)}
+dialog p{margin:14px 0 24px}
+button{border:0;font:inherit;cursor:pointer}
+@media(max-width:980px){
+.wrap{width:91%}header{height:86px}nav{gap:17px;font-size:.93rem}.brand{font-size:1.3rem;gap:9px}.brand img{width:39px}
+.actions{gap:14px}.button{padding:13px 18px;font-size:.96rem}.lead{font-size:1.1rem}
+h1{font-size:4.75vw}.hero{padding:42px 0 65px}.cards{gap:19px}.card{padding:22px}.setup{gap:5%}.demo{padding:36px}.faq{grid-template-columns:1fr 1.75fr}.credit{text-align:left}
+}
+@media(max-width:790px){
+nav{display:none}.wrap{width:min(89%,550px)}header{height:80px}.download{padding:10px 17px}.hero{grid-template-columns:1fr;gap:34px;text-align:center;padding:34px 0 48px}.meta,.actions,.subtle{justify-content:center}.meta{font-size:.92rem;margin-bottom:14px}
+h1{font-size:clamp(2.1rem,9.45vw,3.35rem);line-height:1.2}.lead{margin:18px auto 22px;font-size:1.08rem;line-height:1.55;text-wrap:pretty}.subtle{margin-top:18px;font-size:.875rem}.art{width:96%;margin:auto}.button{gap:7px}.actions .button{padding:13px 18px}.features{padding:43px 0 64px}.features h2,.setup h2,.faq h2{text-align:center}
+.cards,.setup,.faq,.demo{grid-template-columns:1fr}.cards{gap:22px;margin-top:26px}.card{padding:24px}.card h3{min-height:44px;display:flex;align-items:center}.mark{width:44px;height:44px;float:left;margin:0 15px 0 0;border-radius:14px;font-size:1.1rem}.card p{clear:both}.setup{padding:15px 0 70px}.intro{text-align:center}.showcase{display:none}.step img{display:block;max-height:360px;max-width:92%;margin:0 auto 25px;border-radius:17px}.step p{margin-left:0}.step summary{gap:12px}
+.demo{gap:24px;padding:26px 22px;border-radius:26px}.demo p{margin:12px 0}.demo video{border-radius:13px}.faq{gap:18px;padding:68px 0}.answer{margin-right:10px}summary{font-size:1.05rem}.credit{line-height:1.75}footer{padding-bottom:36px}
+}
+@media(max-width:375px){.actions .button{font-size:.88rem;padding:12px 13px}.actions{gap:10px}.brand{font-size:1.15rem}.brand img{width:34px}.download{font-size:.875rem}.card h3{font-size:1.13rem}.meta{font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.button{transition:none}}
+.donate{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;margin:0 0 110px;padding:48px;border-radius:32px;background:var(--surface);box-shadow:var(--lift)}
+.donate h2{margin:0 0 14px}.donate p{color:var(--muted);line-height:1.65;margin:0 0 12px}
+.donate .qr{justify-self:center;width:min(300px,100%);border-radius:22px;box-shadow:var(--lift)}
+.donate small{color:var(--muted)}
+@media (max-width:760px){.donate{grid-template-columns:1fr;padding:28px;text-align:center}}
+.gallery{padding:90px 0 20px}.gallery h2{margin:0 0 10px}.gallery .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px;margin-top:30px}.gallery figure{margin:0;padding:12px;border-radius:26px;background:var(--surface);box-shadow:var(--lift);text-align:center}.gallery img{width:100%;border-radius:18px}.gallery figcaption{font-size:.9rem;color:var(--muted);margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="tai" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="phat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ban-do" viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></symbol>
+<symbol id="vong" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="6"/><path d="M9 4V1h6v3M9 20v3h6v-3m-3-12v4l2 1"/></symbol>
+<symbol id="chuong" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7m4 10a4 4 0 0 0 6 0"/></symbol>
+<symbol id="android" viewBox="0 0 24 24"><path d="M2 18a10 10 0 0 1 20 0Zm5-9L4 4m13 5 3-5"/><path d="M7.4 14h.2m8.8 0h.2" stroke-width="2.7"/></symbol>
+</svg>
+<header class="wrap">
+<a class="brand" href="#dau-trang"><img src="assets/icon.png" alt="" width="45" height="45" style="height:auto">WocaNav</a>
+<nav aria-label="Nội dung chính"><a href="#tinh-nang">Tính năng</a><a href="#cai-dat">Cài đặt</a><a href="#man-hinh">Màn hình</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+<a class="button download" href="https://github.com/AnhWoca/WocaNav/releases/latest" id="tai-apk" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#tai"/></svg>Tải APK</a>
+</header>
+<main id="dau-trang" class="wrap">
+<section class="hero" aria-labelledby="tieu-de">
+<div class="hero-copy">
+<div class="meta"><svg class="ic" aria-hidden="true"><use href="#android"/></svg>Android 12+ &nbsp;·&nbsp; Xiaomi Smart Band 10</div>
+<h1 id="tieu-de">Dẫn đường xe máy<span>trên cổ tay.</span></h1>
+<p class="lead">Cất điện thoại vào túi. WocaNav gửi bản đồ, hướng rẽ và tốc độ qua Bluetooth đến vòng tay, không cần chạy Mi Fitness.</p>
+<div class="actions"><a class="button primary" href="#cai-dat">Hướng dẫn cài đặt</a><a class="button" href="#man-hinh"><svg class="ic" aria-hidden="true"><use href="#phat"/></svg>Xem màn hình</a></div>
+<p class="subtle">Mã nguồn mở &nbsp;·&nbsp; Giấy phép MIT &nbsp;·&nbsp; Không cần đăng ký</p>
+</div>
+<figure class="art" aria-label="Cùng một ngã rẽ trên điện thoại và vòng tay">
+<svg viewBox="0 0 580 530" class="town" aria-hidden="true">
+<defs>
+<clipPath id="pho"><circle cx="284" cy="268" r="228"/></clipPath>
+<linearGradient id="nen" x2="1" y2="1"><stop stop-color="#dce9ef"/><stop offset="1" stop-color="#c8dce5"/></linearGradient>
+<pattern id="o-pho" x="0" y="0" width="145" height="102" patternTransform="rotate(21)" patternUnits="userSpaceOnUse"><path d="M0 0H145V102H0Z M0 56H145M94 0V102M52 0V56" fill="none" stroke="white" stroke-width="4" opacity=".62"/></pattern>
+<path id="lo-trinh" d="M50 367 98 385Q111 390 116 375L150 283Q155 268 172 270L375 307Q389 310 395 296L423 221Q428 208 442 213L485 229Q498 234 504 219L528 152"/>
+</defs>
+<g clip-path="url(#pho)"><rect width="580" height="530" fill="url(#nen)"/><path d="M17 104 141 149 104 243 0 208ZM394 343l125 44-59 102-102-48Z" fill="#b9dacb"/><path d="M-32 314C81 343 85 194 239 165S406 158 532 0M282 513 541 276" fill="none" stroke="#b4d7e9" stroke-width="28"/><rect width="580" height="530" fill="url(#o-pho)"/><path d="M-20 222 553 444M52 439 182 78M352 394 491 16" fill="none" stroke="white" stroke-width="10" opacity=".88"/></g>
+<g fill="none" stroke-linecap="round"><use href="#lo-trinh" stroke="white" stroke-width="13"/><use href="#lo-trinh" stroke="#2f80ed" stroke-width="7"/></g>
+<circle cx="50" cy="367" r="23" fill="#2f80ed" opacity=".15"/><circle cx="50" cy="367" r="11" fill="#2f80ed" stroke="#fff" stroke-width="5"/>
+<g transform="translate(528 150)"><ellipse rx="16" ry="6" fill="#274e6933"/><path d="M0 1C-5-6-25-25-25-40a25 25 0 1 1 50 0C25-25 5-6 0 1Z" fill="#e55c44" stroke="#fff" stroke-width="4"/><circle cy="-39" r="9" fill="white"/></g>
+</svg>
+<div class="phone"><img src="assets/dan-duong.png" width="840" alt="Điện thoại báo rẽ trái vào đường Lê Thánh Tôn sau 120 m"></div>
+<img class="watch" src="assets/vong-tay.png" alt="Vòng tay hiển thị cùng hướng rẽ, tốc độ 34 km/h và giờ đến dự kiến 14 giờ 52">
+</figure>
+</section>
+<section id="tinh-nang" class="features">
+<h2>Trên đường, bạn cần biết gì?</h2>
+<div class="cards">
+<article class="card"><div class="mark"><svg class="ic" aria-hidden="true"><use href="#ban-do"/></svg></div><h3>Rẽ ở đâu?</h3><p>Woca Maps tìm tuyến xe máy, xoay bản đồ theo hướng đi và tính lại đường khi bạn lỡ rẽ. Bạn cũng có thể nhận chỉ dẫn từ Google Maps.</p></article>
+<article class="card"><div class="mark"><svg class="ic" aria-hidden="true"><use href="#vong"/></svg></div><h3>Còn bao xa?</h3><p>Ứng dụng Chỉ đường trên vòng hiển thị tên đường, khoảng cách đến chỗ rẽ, quãng đường còn lại và giờ đến dự kiến. Bạn có thể chọn nhịp rung trước mỗi lần rẽ.</p></article>
+<article class="card"><div class="mark"><svg class="ic" aria-hidden="true"><use href="#chuong"/></svg></div><h3>Phía trước có gì?</h3><p>Nghe cảnh báo tiếng Việt về tốc độ, camera, đèn giao thông, đường sắt và gờ giảm tốc. Bạn có thể chọn chỉ phát lời nhắc khi kết nối tai nghe Bluetooth.</p></article>
+</div>
+</section>
+<section class="gallery" id="man-hinh"><h2>Các màn hình</h2><p>Ảnh chụp từ ứng dụng thật với dữ liệu mẫu.</p><div class="grid"><figure><img src="assets/gif/01-tong-quan.gif" alt="Màn chào, trang chủ, kết nối và cài đặt" loading="lazy"><figcaption>Màn chào, trang chủ, kết nối và cài đặt</figcaption></figure><figure><img src="assets/gif/02-huong-dan-ket-noi.gif" alt="Hướng dẫn lấy khóa vòng từng bước" loading="lazy"><figcaption>Hướng dẫn lấy khóa vòng từng bước</figcaption></figure><figure><img src="assets/gif/03-woca-maps.gif" alt="Chia sẻ địa điểm → Woca Maps tính tuyến xe máy → đến nơi" loading="lazy"><figcaption>Chia sẻ địa điểm → Woca Maps tính tuyến xe máy → đến nơi</figcaption></figure><figure><img src="assets/gif/04-dan-duong-dem.gif" alt="Bản đồ ngày, đêm và màn dẫn đường" loading="lazy"><figcaption>Bản đồ ngày, đêm và màn dẫn đường</figcaption></figure><figure><img src="assets/gif/05-canh-bao-duong.gif" alt="Cảnh báo đèn giao thông, đường sắt, gờ giảm tốc" loading="lazy"><figcaption>Cảnh báo đèn giao thông, đường sắt, gờ giảm tốc</figcaption></figure><figure><img src="assets/gif/06-toc-do-camera.gif" alt="Tốc độ, giới hạn và camera phạt nguội" loading="lazy"><figcaption>Tốc độ, giới hạn và camera phạt nguội</figcaption></figure><figure><img src="assets/gif/07-tuy-chinh-vong.gif" alt="Tùy chỉnh màn hình vòng và kiểu rung" loading="lazy"><figcaption>Tùy chỉnh màn hình vòng và kiểu rung</figcaption></figure><figure><img src="assets/gif/08-xe-va-giong-noi.gif" alt="Loại xe và giọng nói tiếng Việt" loading="lazy"><figcaption>Loại xe và giọng nói tiếng Việt</figcaption></figure><figure><img src="assets/gif/09-thong-bao.gif" alt="Thông báo Zalo, tin nhắn, cuộc gọi lên vòng" loading="lazy"><figcaption>Thông báo Zalo, tin nhắn, cuộc gọi lên vòng</figcaption></figure><figure><img src="assets/gif/10-pin-vong.gif" alt="Pin của vòng trên điện thoại" loading="lazy"><figcaption>Pin của vòng trên điện thoại</figcaption></figure></div></section>
+<section class="setup" id="cai-dat">
+<div><h2>Từ cài đặt đến lần rẽ đầu tiên</h2>
+<p class="intro">Chuẩn bị điện thoại Android 12 trở lên và Xiaomi Smart Band 10. Bạn cần ghép vòng với Mi Fitness một lần để lấy khóa.</p>
+<details class="step" name="huong-dan" open><summary><b>1</b>Cài WocaNav trên điện thoại</summary><p>Tải APK từ <a href="https://github.com/AnhWoca/WocaNav/releases/latest">mục Releases</a>. Mở tệp, cho phép ứng dụng đang mở tệp cài đặt nếu Android hỏi, rồi chọn Cài đặt. Mở WocaNav và chọn Hướng dẫn.</p><img src="assets/chao-mung.png" loading="lazy" alt="Màn hình chào của WocaNav"></details>
+<details class="step" name="huong-dan"><summary><b>2</b>Cấp quyền cho ứng dụng</summary><p>Trong Hướng dẫn, chạm bước 4 để cấp quyền Thiết bị ở gần, Vị trí chính xác và Thông báo. Bật Truy cập thông báo nếu dùng Google Maps hoặc chuyển tin nhắn. Trên HyperOS, bật Tự khởi động và chọn Tiết kiệm pin → Không giới hạn. Nếu bị chặn, xem mục hỏi đáp bên dưới.</p><img src="assets/cap-quyen.png" loading="lazy" alt="Danh sách quyền và cài đặt trên điện thoại"></details>
+<details class="step" name="huong-dan"><summary><b>3</b>Lấy khóa của vòng tay</summary><p>Ghép vòng với Mi Fitness một lần. Trong WocaNav, chọn Kết nối → Khóa xác thực → Xem hướng dẫn. Làm theo hướng dẫn động gồm 5 bước. Trong Mi Fitness, chọn Hồ sơ → Giới thiệu ứng dụng này, chạm nhanh vào logo khoảng 6 lần rồi nhấn OK để lưu nhật ký. Quay lại WocaNav, chọn tệp ZIP mới nhất để ứng dụng đọc khóa trên máy. Giữ tệp này riêng tư.</p><img src="assets/lay-khoa.png" loading="lazy" alt="Hướng dẫn chạm nhanh vào logo Mi Fitness khoảng sáu lần"></details>
+<details class="step" name="huong-dan"><summary><b>4</b>Kết nối qua Bluetooth</summary><p>Buộc dừng Mi Fitness, giữ nguyên ghép đôi trong cài đặt Bluetooth. Mở Chọn và kết nối vòng, chạm Làm mới, chọn Xiaomi Smart Band 10 rồi nhấn Kết nối. Chờ thông báo xác thực thành công.</p><img src="assets/ket-noi.png" loading="lazy" alt="Trạng thái Đã kết nối trên Trang chủ"></details>
+<details class="step" name="huong-dan"><summary><b>5</b>Cài Chỉ đường lên vòng</summary><p>Ở bước 3 trong Hướng dẫn, nhấn Cài / cập nhật. Để vòng gần điện thoại đến khi vòng xác nhận, kể cả khi thanh tiến trình đã đạt 100%. Vào Kết nối → Khởi chạy để mở Chỉ đường.</p><img src="assets/cai-tren-vong.png" loading="lazy" alt="Nút Khởi chạy khi Chỉ đường đã cài trên vòng"></details>
+<details class="step" name="huong-dan"><summary><b>6</b>Bắt đầu chuyến đi đầu tiên</summary><p>Bật GPS và mạng. Từ Trang chủ, chọn Woca Maps, nhập điểm đến và kiểm tra tuyến. Nhấn Dẫn đường bằng Woca Maps. Khi còn đang đỗ xe, đối chiếu hướng rẽ trên hai màn hình. Woca Maps tự dừng khoảng 10 giây sau khi báo đến nơi.</p><img src="assets/chon-tuyen.png" loading="lazy" alt="Bản xem trước tuyến đến Công trường Công xã Paris"></details>
+</div>
+<div class="showcase"><img id="anh-buoc" src="assets/chao-mung.png" alt="Màn hình chào của WocaNav"></div>
+</section>
+<section class="faq" id="hoi-dap"><h2>Câu hỏi thường gặp</h2>
+<div><details><summary>Có cần để Mi Fitness chạy cùng không?</summary><p class="answer">Bạn chỉ cần Mi Fitness khi ghép vòng và lấy khóa lần đầu. Nếu WocaNav không kết nối được, hãy buộc dừng Mi Fitness. Trên máy Xiaomi, kiểm tra cả Xiaomi Interconnectivity. Nếu dịch vụ này đang giữ kết nối, tạm ngắt kết nối liên thiết bị rồi thử lại.</p></details>
+<details><summary>Vì sao bản đồ trên vòng không đổi?</summary><p class="answer">Khi đã dừng xe an toàn, hãy đóng thông báo đang hiện, kiểm tra GPS, mạng và Bluetooth. Trong Tùy chỉnh giao diện → Bản đồ, bật Hiện bản đồ trên vòng. Nếu ảnh vẫn đứng yên, mở lại Chỉ đường bằng nút Khởi chạy.</p></details>
+<details><summary>HyperOS chặn quyền đọc thông báo thì làm sao?</summary><p class="answer">Nếu tin cậy bản APK, mở Thông tin ứng dụng của WocaNav → ⋮ → Cho phép cài đặt bị hạn chế. Quay lại Truy cập thông báo và bật WocaNav. Tên mục có thể khác giữa các phiên bản HyperOS.</p></details>
+<details><summary>Tuyến dài hơn 200 km thì sao?</summary><p class="answer">Khi máy chủ từ chối tuyến quá dài, hãy chia chuyến đi thành các chặng ngắn hoặc chọn Mở bằng Google Maps. Bật Truy cập thông báo để vòng nhận chỉ dẫn.</p></details>
+<details><summary>Làm thế nào để tiết kiệm pin?</summary><p class="answer">Tắt Giữ sáng điện thoại khi dẫn đường, giảm độ sáng vòng và tắt chế độ màn hình luôn sáng. Khi đến nơi, kết thúc chuyến đi. Nếu không cần nhận tin nhắn, bạn có thể tắt Giữ kết nối với vòng.</p></details>
+<details><summary>Có thể nhận tin nhắn và cuộc gọi không?</summary><p class="answer">Trong Thông báo & cuộc gọi, chọn Zalo hoặc ứng dụng SMS. Mặc định trong chuyến đi, vòng chỉ báo cuộc gọi. Với cuộc gọi di động, bạn có thể cấp quyền từ chối từ vòng. Khả năng tắt chuông tùy thuộc vào Android.</p></details>
+<details><summary>WocaNav sử dụng dữ liệu nào?</summary><p class="answer">Khóa vòng được mã hóa trên điện thoại. WocaNav không tải nhật ký Mi Fitness hay danh bạ lên máy chủ. Khi bạn tìm đường, dịch vụ bản đồ có thể nhận nội dung tìm kiếm, tọa độ, điểm dừng hoặc khu vực bản đồ cần tải.</p></details></div>
+</section>
+<section class="donate" id="ung-ho"><div><h2>☕ Mời mình một ly cà phê</h2>
+<p>Nếu WocaNav giúp ích cho bạn trên những chuyến đi, và bạn muốn mời mình một ly cà phê, mình xin trân trọng cảm ơn.</p>
+<p>Hoàn toàn tự nguyện. WocaNav vẫn miễn phí và mở mã nguồn trọn vẹn, dù bạn có ủng hộ hay không. Một lời góp ý, một lượt báo lỗi hay một ngôi sao cho dự án cũng đã là món quà quý với mình rồi.</p>
+<small>Quét bằng ứng dụng ngân hàng bất kỳ hỗ trợ VietQR / Napas 247.</small></div>
+<img class="qr" src="assets/donate-qr.png" alt="Mã VietQR ủng hộ tác giả" loading="lazy" width="300"></section>
+</main>
+<footer class="wrap"><a class="brand" href="#dau-trang"><img src="assets/icon.png" alt="">WocaNav</a>
+<div class="credit">Phát triển bởi <a href="https://www.facebook.com/share/1G5qNjpzZh/">Woca Tech</a>, chuyên chia sẻ mã nguồn hay và công nghệ hay. Dự án độc lập, không liên kết với Xiaomi. Luôn quan sát đường và tuân thủ biển báo.<br>
+Bản đồ từ <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">cộng đồng OpenStreetMap</a> · <a href="assets/OFL.txt">Giấy phép phông chữ</a></div>
+</footer>
+<dialog id="ban-tai" aria-labelledby="nhan-tai"><h3 id="nhan-tai">Bản cài đang được chuẩn bị</h3><p>Liên kết tải APK sẽ có tại đây khi WocaNav phát hành. Trong lúc chờ, bạn có thể xem trước sáu bước cài đặt.</p><form method="dialog"><button class="button primary">Đã hiểu</button></form></dialog>
+<script>
+const nutTai=document.querySelector('#tai-apk');
+nutTai.addEventListener('click',suKien=>{
+ if(nutTai.getAttribute('href')==='#'){suKien.preventDefault();document.querySelector('#ban-tai').showModal()}
+});
+const anhBuoc=document.querySelector('#anh-buoc');
+document.querySelectorAll('.step').forEach(buoc=>buoc.addEventListener('toggle',()=>{
+ if(!buoc.open)return;
+ const anh=buoc.querySelector('img');
+ anhBuoc.src=anh.src;anhBuoc.alt=anh.alt;
+ if(matchMedia("(max-width:790px)").matches && buoc.getBoundingClientRect().top<0)buoc.scrollIntoView({block:"start"});
+}));
+</script>
+</body>
+</html>
